@@ -1,4 +1,12 @@
 // Mobile menu toggle + Join form submission to POST /api/signup (shared forms service)
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidEmail(email: string): boolean {
+  if (!EMAIL_RE.test(email) || email.length > 254) return false;
+  const local = email.slice(0, email.indexOf('@'));
+  return !local.includes('..');
+}
+
 export function bindTruInteractions(doc: Document = document, fetchFn: typeof fetch = fetch) {
   const toggleBtn = doc.getElementById('mobile-menu-toggle');
   const mobileMenu = doc.getElementById('mobile-menu');
@@ -30,6 +38,12 @@ export function bindTruInteractions(doc: Document = document, fetchFn: typeof fe
 
   if (!form || !submitBtn) return;
 
+  const showError = (msg: string) => {
+    if (!errorBox) return;
+    errorBox.textContent = msg;
+    errorBox.classList.remove('hidden');
+  };
+
   let pending = false;
 
   form.addEventListener('submit', async (event) => {
@@ -47,6 +61,17 @@ export function bindTruInteractions(doc: Document = document, fetchFn: typeof fe
       county: getVal('county'),
       website: getVal('website'),
     };
+
+    // Validate required fields and email format locally so typos never get
+    // silently dropped by the server botGate or consume rate-limit quota.
+    if (!payload.firstName || !payload.lastName || !payload.email) {
+      showError('Please enter your first name, last name, and email address.');
+      return;
+    }
+    if (!isValidEmail(payload.email)) {
+      showError('Please enter a valid email address.');
+      return;
+    }
 
     pending = true;
     submitBtn.disabled = true;
@@ -81,15 +106,9 @@ export function bindTruInteractions(doc: Document = document, fetchFn: typeof fe
       if (response.status === 429) {
         message = 'Too many attempts. Please wait a minute and try again.';
       }
-      if (errorBox) {
-        errorBox.textContent = message;
-        errorBox.classList.remove('hidden');
-      }
+      showError(message);
     } catch {
-      if (errorBox) {
-        errorBox.textContent = 'Network error. Please check your connection and try again.';
-        errorBox.classList.remove('hidden');
-      }
+      showError('Network error. Please check your connection and try again.');
     } finally {
       pending = false;
       submitBtn.disabled = false;

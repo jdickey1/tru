@@ -15,10 +15,8 @@
   --text-muted: #5a5a5a;
 
   /* Font families */
-  --font-playfair: "Playfair Display", Georgia, serif;
-  --font-source-sans: "Source Sans 3", system-ui, sans-serif;
-  --font-display: var(--font-playfair), Georgia, serif;
-  --font-body: var(--font-source-sans), system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
 }
 
 @theme inline {

@@ -6,7 +6,7 @@ case "$command" in
   dev) exec node_modules/.bin/astro dev --host 127.0.0.1 --port "${DEV_PORT:-3030}" ;;
   build|prod-build)
     npm ci --include=dev --no-audit --no-fund
-    npm audit --omit=dev --audit-level=high
+    npm audit --audit-level=high
     npm run build
     node tests/pilot-verify.mjs
     python3 scripts/static-release.py stamp
