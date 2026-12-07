@@ -13,8 +13,10 @@
   --white: #ffffff;
   --text-dark: #1a1a1a;
   --text-muted: #5a5a5a;
-  
+
   /* Font families */
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-source-sans: "Source Sans 3", system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
   --font-body: var(--font-source-sans), system-ui, sans-serif;
 }
@@ -45,14 +47,12 @@ body {
   line-height: 1.6;
 }
 
-/* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -70,7 +70,6 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--navy-light);
 }
 
-/* Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -101,14 +100,12 @@ h1, h2, h3, h4, h5, h6 {
   animation: starPulse 3s ease-in-out infinite;
 }
 
-/* Staggered animation delays */
 .delay-100 { animation-delay: 0.1s; }
 .delay-200 { animation-delay: 0.2s; }
 .delay-300 { animation-delay: 0.3s; }
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
 
-/* Hero gradient overlay */
 .hero-overlay {
   background: linear-gradient(
     135deg,
@@ -118,13 +115,11 @@ h1, h2, h3, h4, h5, h6 {
   );
 }
 
-/* Gold accent line */
 .gold-accent {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
   height: 2px;
 }
 
-/* Button styles */
 .btn-primary {
   background: var(--texas-red);
   color: var(--white);
@@ -161,7 +156,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--navy-deep);
 }
 
-/* Section styling */
 .section-title {
   font-family: var(--font-display);
   font-size: 2.5rem;
@@ -178,7 +172,6 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 auto;
 }
 
-/* Issue card styling */
 .issue-card {
   background: var(--white);
   border-radius: 8px;
@@ -193,7 +186,6 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 8px 30px rgba(26, 39, 68, 0.12);
 }
 
-/* Form input styling */
 .form-input {
   width: 100%;
   padding: 0.875rem 1rem;
@@ -214,7 +206,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted);
 }
 
-/* Lone Star SVG styling */
 .lone-star {
   fill: var(--gold);
   filter: drop-shadow(0 2px 4px rgba(201, 162, 39, 0.3));

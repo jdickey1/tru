@@ -73,3 +73,8 @@ next-env.d.ts
 *.pem
 .cache/
 .turbo/
+
+# astro
+/.astro/
+/dist/
+__pycache__/
