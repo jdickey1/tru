@@ -6,7 +6,8 @@ module.exports = {
     cwd: '/home/tru/app',
     env: {
       NODE_ENV: 'production',
-      PORT: 3032
+      PORT: 3032,
+      HOSTNAME: '127.0.0.1'
     },
     instances: 1,
     autorestart: true,
