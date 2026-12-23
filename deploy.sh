@@ -121,16 +121,19 @@ clear_stale_locks() {
     fi
 }
 
+# Function to recreate PM2 cleanly from ecosystem config so env changes
+# (such as HOSTNAME=127.0.0.1) take effect on every deploy.
+restart_pm2_clean() {
+    echo "🚀 Starting $PM2_NAME cleanly from ecosystem config..."
+    pm2 delete "$PM2_NAME" 2>/dev/null || true
+    pm2 start "$ECOSYSTEM_CONFIG" --only "$PM2_NAME"
+}
+
 # Function to start PM2 and verify
 start_and_verify() {
     local MAX_ATTEMPTS=${1:-20}
 
-    echo "🚀 Starting $PM2_NAME..."
-    
-    # Try to start from ecosystem config, fallback to restart
-    if ! pm2 start "$ECOSYSTEM_CONFIG" --only $PM2_NAME 2>/dev/null; then
-        pm2 restart $PM2_NAME 2>/dev/null || pm2 start "$ECOSYSTEM_CONFIG" --only $PM2_NAME
-    fi
+    restart_pm2_clean
 
     echo "⏳ Waiting for server..."
     for i in $(seq 1 $MAX_ATTEMPTS); do
@@ -239,15 +242,12 @@ do_swap() {
 
     echo "✅ Symlink updated: current -> $(basename $RELEASE_TO_DEPLOY)"
 
-    # Graceful PM2 reload
-    pm2 reload $PM2_NAME --update-env 2>/dev/null || pm2 restart $PM2_NAME
-
-    # Health check
+    # Clean PM2 start and health check
     if ! start_and_verify 25; then
         echo "🔄 Health check failed, rolling back..."
         if [ -n "$OLD_RELEASE" ] && [ -d "$OLD_RELEASE" ]; then
             ln -sfn "$OLD_RELEASE" "$CURRENT_LINK"
-            pm2 reload $PM2_NAME
+            restart_pm2_clean
             echo "⚠️  Rolled back to: $(basename $OLD_RELEASE)"
         fi
         exit 1
@@ -269,7 +269,7 @@ do_swap() {
 case $ACTION in
   "quick")
     echo "⚡ Quick restart (no rebuild)..."
-    pm2 reload $PM2_NAME 2>/dev/null || pm2 start "$ECOSYSTEM_CONFIG" --only $PM2_NAME
+    restart_pm2_clean
 
     for i in {1..15}; do
         if curl -f -s http://localhost:$PORT >/dev/null 2>&1; then
